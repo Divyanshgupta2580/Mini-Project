@@ -1,0 +1,53 @@
+test_analyze_endpoint (test_api.TestCompressLabAPI.test_analyze_endpoint) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/analyze HTTP/1.1" 200 -
+ok
+test_compress_and_decompress_roundtrip_via_api (test_api.TestCompressLabAPI.test_compress_and_decompress_roundtrip_via_api) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/compress HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/decompress HTTP/1.1" 200 -
+ok
+test_health_and_datasets (test_api.TestCompressLabAPI.test_health_and_datasets) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 18:39:22] "GET /api/datasets HTTP/1.1" 200 -
+ok
+test_playground_endpoint (test_api.TestCompressLabAPI.test_playground_endpoint) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/playground HTTP/1.1" 200 -
+ok
+test_rejects_corrupted_clab_via_api (test_api.TestCompressLabAPI.test_rejects_corrupted_clab_via_api) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/decompress HTTP/1.1" 400 -
+ok
+test_rejects_oversized_upload (test_api.TestCompressLabAPI.test_rejects_oversized_upload) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/compress HTTP/1.1" 413 -
+ok
+test_bit_reader_rejects_insufficient_bytes (test_bitstream.TestBitstream.test_bit_reader_rejects_insufficient_bytes) ... ok
+test_bit_writer_and_reader_non_byte_aligned (test_bitstream.TestBitstream.test_bit_writer_and_reader_non_byte_aligned) ... ok
+test_decode_rejects_corrupted_mid_codeword_truncation (test_bitstream.TestBitstream.test_decode_rejects_corrupted_mid_codeword_truncation) ... ok
+test_decode_single_symbol_rejects_nonzero_bit (test_bitstream.TestBitstream.test_decode_single_symbol_rejects_nonzero_bit) ... ok
+test_encode_decode_non_byte_aligned_payload (test_bitstream.TestBitstream.test_encode_decode_non_byte_aligned_payload) ... ok
+test_rejects_invalid_frequency_sum (test_container.TestClabContainer.test_rejects_invalid_frequency_sum) ... ok
+test_rejects_invalid_magic_identifier (test_container.TestClabContainer.test_rejects_invalid_magic_identifier) ... ok
+test_rejects_oversized_declared_output (test_container.TestClabContainer.test_rejects_oversized_declared_output) ... ok
+test_rejects_sha256_mismatch (test_container.TestClabContainer.test_rejects_sha256_mismatch) ... ok
+test_rejects_too_small_buffer (test_container.TestClabContainer.test_rejects_too_small_buffer) ... ok
+test_rejects_trailing_garbage_bytes (test_container.TestClabContainer.test_rejects_trailing_garbage_bytes) ... ok
+test_rejects_truncated_payload (test_container.TestClabContainer.test_rejects_truncated_payload) ... ok
+test_rejects_unsupported_flags (test_container.TestClabContainer.test_rejects_unsupported_flags) ... ok
+test_rejects_unsupported_format_version (test_container.TestClabContainer.test_rejects_unsupported_format_version) ... ok
+test_sanitizes_malicious_filename_metadata (test_container.TestClabContainer.test_sanitizes_malicious_filename_metadata) ... ok
+test_all_256_byte_values_prefix_free (test_huffman.TestHuffmanEngine.test_all_256_byte_values_prefix_free) ... ok
+test_count_frequencies_arbitrary_bytes (test_huffman.TestHuffmanEngine.test_count_frequencies_arbitrary_bytes) ... ok
+test_deterministic_tree_construction (test_huffman.TestHuffmanEngine.test_deterministic_tree_construction) ... ok
+test_empty_frequency_table (test_huffman.TestHuffmanEngine.test_empty_frequency_table) ... ok
+test_equal_frequency_symbols_prefix_free (test_huffman.TestHuffmanEngine.test_equal_frequency_symbols_prefix_free) ... ok
+test_single_symbol_gets_single_bit_code (test_huffman.TestHuffmanEngine.test_single_symbol_gets_single_bit_code) ... ok
+test_all_256_byte_values (test_roundtrip.TestRoundTrip.test_all_256_byte_values) ... ok
+test_already_compressed_binary_data (test_roundtrip.TestRoundTrip.test_already_compressed_binary_data) ... ok
+test_bmp_image_binary_roundtrip (test_roundtrip.TestRoundTrip.test_bmp_image_binary_roundtrip) ... ok
+test_csv_and_json_data (test_roundtrip.TestRoundTrip.test_csv_and_json_data) ... ok
+test_empty_file (test_roundtrip.TestRoundTrip.test_empty_file) ... ok
+test_equal_frequency_symbols (test_roundtrip.TestRoundTrip.test_equal_frequency_symbols) ... ok
+test_hindi_and_unicode_utf8_text (test_roundtrip.TestRoundTrip.test_hindi_and_unicode_utf8_text) ... ok
+test_independent_decompression_across_process_restart (test_roundtrip.TestRoundTrip.test_independent_decompression_across_process_restart) ... ok
+test_plain_english_text (test_roundtrip.TestRoundTrip.test_plain_english_text) ... ok
+test_random_binary_data (test_roundtrip.TestRoundTrip.test_random_binary_data) ... ok
+test_repeated_single_symbol_file (test_roundtrip.TestRoundTrip.test_repeated_single_symbol_file) ... ok
+test_repetitive_data_achieves_positive_savings (test_roundtrip.TestRoundTrip.test_repetitive_data_achieves_positive_savings) ... ok
+test_single_byte_file (test_roundtrip.TestRoundTrip.test_single_byte_file) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.642s
+
+OK

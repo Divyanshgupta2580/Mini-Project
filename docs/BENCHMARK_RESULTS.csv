@@ -1,0 +1,18 @@
+dataset_type,size_label,filename,original_bytes,compressed_bytes,header_bytes,payload_bytes,compression_ratio,savings_pct,avg_code_length,shannon_entropy,compress_time_ms,decompress_time_ms,sha256_verified,repetitions,test_environment
+repetitive_text,1KB,repetitive_1kb.txt,1024,405,121,284,2.5284,60.45,2.2139,2.1813,0.185,0.354,True,3,Python 3.14.6 on Darwin arm64
+repetitive_text,10KB,repetitive_10kb.txt,10240,2957,122,2835,3.463,71.12,2.2142,2.1818,1.295,3.27,True,3,Python 3.14.6 on Darwin arm64
+repetitive_text,100KB,repetitive_100kb.txt,102400,28466,123,28343,3.5973,72.2,2.2143,2.182,14.724,32.877,True,3,Python 3.14.6 on Darwin arm64
+repetitive_text,1MB,repetitive_1mb.txt,1048576,290352,121,290231,3.6114,72.31,2.2143,2.182,123.205,314.176,True,3,Python 3.14.6 on Darwin arm64
+natural_language,1KB,english_1kb.txt,1024,936,379,557,1.094,8.59,4.3506,4.3215,0.263,0.607,True,3,Python 3.14.6 on Darwin arm64
+natural_language,10KB,english_10kb.txt,10240,5947,380,5567,1.7219,41.92,4.3492,4.3184,1.689,5.367,True,3,Python 3.14.6 on Darwin arm64
+natural_language,100KB,english_100kb.txt,102400,56058,381,55677,1.8267,45.26,4.3497,4.3187,16.475,53.364,True,3,Python 3.14.6 on Darwin arm64
+natural_language,1MB,english_1mb.txt,1048576,570501,379,570122,1.838,45.59,4.3497,4.3186,164.328,543.923,True,3,Python 3.14.6 on Darwin arm64
+structured_csv,10KB,telemetry_10kb.csv,10240,5662,391,5271,1.8085,44.71,4.118,4.0787,1.855,5.301,True,3,Python 3.14.6 on Darwin arm64
+structured_csv,100KB,telemetry_100kb.csv,102400,53197,392,52805,1.9249,48.05,4.1254,4.078,17.338,65.167,True,3,Python 3.14.6 on Darwin arm64
+structured_json,10KB,records_10kb.json,10240,6235,426,5809,1.6423,39.11,4.5376,4.5169,2.857,6.277,True,3,Python 3.14.6 on Darwin arm64
+structured_json,100KB,records_100kb.json,102400,59310,436,58874,1.7265,42.08,4.5995,4.5694,16.491,56.98,True,3,Python 3.14.6 on Darwin arm64
+uniform_bytes,10KB,uniform_10kb.bin,10240,12618,2378,10240,0.8115,-23.22,8.0,8.0,2.163,9.227,True,3,Python 3.14.6 on Darwin arm64
+uniform_bytes,100KB,uniform_100kb.bin,102400,104779,2379,102400,0.9773,-2.32,8.0,8.0,16.806,88.737,True,3,Python 3.14.6 on Darwin arm64
+pseudorandom_seed42,10KB,random_10kb.bin,10240,12616,2377,10239,0.8117,-23.2,7.9987,7.9816,2.523,9.626,True,3,Python 3.14.6 on Darwin arm64
+pseudorandom_seed42,100KB,random_100kb.bin,102400,104778,2378,102400,0.9773,-2.32,8.0,7.9982,16.773,89.686,True,3,Python 3.14.6 on Darwin arm64
+pseudorandom_seed42,1MB,random_1mb.bin,1048576,1050952,2376,1048576,0.9977,-0.23,8.0,7.9998,168.644,918.009,True,3,Python 3.14.6 on Darwin arm64
