@@ -1,8 +1,51 @@
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
 *$py.class
-.DS_Store
-*.clab
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
 .venv/
 venv/
-.pytest_cache/
+
+# OS & editor metadata
+.DS_Store
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Temporary logs, backups, and compressed outputs
+*.log
+*.tmp
+*.bak
+*.clab
+
+# Generated reproducible benchmark datasets
+benchmarks/datasets/
+
+# Academic submission materials, evidence archives, and dev audit scripts
+Report-Materials/
+Final-Academic-Submission/
+Academic-Archive/
+CompressLab-Academic-Evidence*.zip
+CompressLab-Browser-Evidence*.zip
+CompressLab_Mini_Project_Report*.pdf
+CompressLab_Mini_Project_Report*.docx
+CompressLab_Presentation*.pptx
+CompressLab_Presentation*.pdf
+CompressLab_Browser_Verification.py
+PLAN.md
+PROGRESS.md
+FINAL_AUDIT_REPORT.md
+AUDIT_02_REPORT.md
+docs/FINAL_TEST_LOG.txt
+docs/BROWSER_E2E_LOG.txt
+docs/BROWSER_E2E_RESULTS.json
+
+# Playwright / test outputs
+playwright-report/
+test-results/
