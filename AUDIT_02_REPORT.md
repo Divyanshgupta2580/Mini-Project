@@ -22,7 +22,7 @@
 - **Additional Deterministic Algorithm Checks:** **288 / 288 passed** (8 alphabet sizes × 9 input lengths × 4 repetitions, seed `20261211`, verifying byte-for-byte round-trip, prefix-free codes, deterministic `.clab` bytes, and `encoded_bit_length == sum(freq * len(code))`).
 - **JavaScript Syntax Check (`node --check`):** **5 / 5 passed** (`analytics.js`, `api.js`, `app.js`, `playground.js`, `visualizer.js`).
 - **Benchmark Suite (`python3 benchmarks/run_benchmarks.py`):** **17 / 17 datasets passed** across 3 repetitions (`sha256_verified = True`).
-- **Browser E2E File Upload/Download Round-Trip:** **BLOCKED** by Chrome DevTools MCP `upload_file` workspace-root policy (`Access denied: path is not within any of the configured workspace roots`). Manual verification steps are provided in `FINAL_AUDIT_REPORT.md`.
+- **Browser E2E File Upload/Download Round-Trip:** **PASS** (verified via Playwright in `CompressLab_Browser_Verification.py` — UTF-8 `4,440 B` and binary `3,272 B` round-trips across server restart with exact SHA-256 match, corrupted `.clab` rejection, stale-card clearing, 0 uncaught JS errors, and 0 horizontal overflow across `1280×800`, `768×1024`, and `375×812`). Results saved in `docs/BROWSER_E2E_RESULTS.json`.
 
 ---
 

@@ -1,0 +1,149 @@
+{
+  "base_url": "http://127.0.0.1:50326",
+  "page_errors": [],
+  "console_errors": [],
+  "expected_negative_test_console": [
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+  ],
+  "failed_requests": [],
+  "utf8_roundtrip": {
+    "original_bytes": 4440,
+    "clab_bytes": 3002,
+    "restored_bytes": 4440,
+    "original_sha256": "77727fb7fce39ba6127d8b44a667dd389c2a1912872d431cab73d5ebd2b9b130",
+    "restored_sha256": "77727fb7fce39ba6127d8b44a667dd389c2a1912872d431cab73d5ebd2b9b130",
+    "byte_for_byte_match": true
+  },
+  "binary_roundtrip": {
+    "original_bytes": 3272,
+    "clab_bytes": 5625,
+    "restored_bytes": 3272,
+    "original_sha256": "dc7449defe8867dff522201ff7a9dadfc2ae8c67b8a2049e3cfe42f77938ebed",
+    "restored_sha256": "dc7449defe8867dff522201ff7a9dadfc2ae8c67b8a2049e3cfe42f77938ebed",
+    "byte_for_byte_match": true
+  },
+  "corrupted_rejection": {
+    "rejected": true,
+    "error_message": "Frequency verification failed: reconstructed byte frequencies do not match header.",
+    "result_card_hidden": true
+  },
+  "stale_state_clearing": {
+    "compress_new_file_hides_card": true,
+    "decompress_new_file_hides_card": true
+  },
+  "responsive_overflow_checks": [
+    {
+      "viewport": "1280x800",
+      "page": "overview",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "1280x800",
+      "page": "compress",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "1280x800",
+      "page": "decompress",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "1280x800",
+      "page": "visualizer",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "1280x800",
+      "page": "playground",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "1280x800",
+      "page": "performance",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "1280x800",
+      "page": "docs",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "page": "overview",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "page": "compress",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "page": "decompress",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "page": "visualizer",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "page": "playground",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "page": "performance",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "page": "docs",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "375x812",
+      "page": "overview",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "375x812",
+      "page": "compress",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "375x812",
+      "page": "decompress",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "375x812",
+      "page": "visualizer",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "375x812",
+      "page": "playground",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "375x812",
+      "page": "performance",
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "375x812",
+      "page": "docs",
+      "horizontal_overflow": false
+    }
+  ],
+  "screenshots": [
+    "e2e_01_utf8_compression_success.png",
+    "e2e_03_binary_compression_success.png",
+    "e2e_02_utf8_decompression_verified.png",
+    "e2e_04_binary_decompression_verified.png",
+    "e2e_05_corrupted_container_rejected.png"
+  ],
+  "verdict": "PASS"
+}

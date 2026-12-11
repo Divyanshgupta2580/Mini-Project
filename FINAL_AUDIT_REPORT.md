@@ -18,8 +18,8 @@
 | Strict technology compliance (Python 3 stdlib, HTML5, CSS3, Vanilla JS only) | **PASS** | Zero external frameworks, CDNs, or prohibited compression libraries (`grep` clean). |
 | Automated test suite (`python3 -m unittest discover -s tests -v`) | **PASS** | 46 / 46 tests passed in `3.852s` (saved in `docs/FINAL_TEST_LOG.txt`), plus 288 / 288 deterministic algorithm checks. |
 | Reproducible benchmark suite (17 datasets × 3 repetitions) | **PASS** | All 17 rows (with valid JSON/CSV datasets) verified in `docs/BENCHMARK_RESULTS.csv` & `docs/BENCHMARK_SUMMARY.md`. |
-| Browser verification: 7 pages, zero console errors, Visualizer, Playground, Performance Lab, responsive views | **PASS** | Verified at `http://127.0.0.1:8765`; 0 console errors; 10 genuine screenshots (including `375×812` mobile & drawer) captured. |
-| Browser verification: real-file upload/download round-trip via browser MCP | **BLOCKED** | Blocked by MCP `upload_file` workspace-root policy; manual steps provided below. |
+| Browser verification: 7 pages, zero console errors, Visualizer, Playground, Performance Lab, responsive views | **PASS** | Verified via Chrome DevTools & Playwright across `1280×800`, `768×1024`, and `375×812` (0 console/page errors, 0 horizontal overflow). |
+| Browser verification: real-file upload/download round-trip, server restart & corruption rejection | **PASS** | Verified via Playwright (`CompressLab_Browser_Verification.py`) for UTF-8 (`4,440 B`) and binary (`3,272 B`) files across server restart, plus corrupted `.clab` rejection and stale-card clearing. |
 | Evidence archive (`CompressLab-Academic-Evidence-Final.zip`) | **PASS** | Created and verified with `zipfile.testzip()` integrity check. |
 
 ---
@@ -59,5 +59,5 @@ Because the browser MCP `upload_file` tool was blocked by workspace-root policy,
 ---
 
 ## 6. Evidence Archive & Final Verdict
-- **Archive Location:** `CompressLab-Academic-Evidence-Final.zip` (in repository root).
-- **Final Release Readiness Verdict:** **CONDITIONAL PASS** — All 5 Audit-02 defects (`CLAB-01`–`CLAB-05`) are resolved, 46 unit tests + 288 algorithm checks + 17 benchmarks pass, and genuine desktop/mobile screenshots are verified; only manual browser file upload/download round-trip verification remains pending due to MCP `upload_file` policy restrictions.
+- **Archive Locations:** `CompressLab-Academic-Evidence-Final.zip` and `CompressLab-Browser-Evidence.zip` (in repository root).
+- **Final Release Readiness Verdict:** **PASS** — All 5 Audit-02 defects (`CLAB-01`–`CLAB-05`) are resolved, 46 unit tests + 288 algorithm checks + 17 benchmarks pass, and genuine Playwright browser E2E upload/download round-trips (UTF-8 & binary across server restart), corrupted container rejection, stale-state clearing, and responsive checks all pass.

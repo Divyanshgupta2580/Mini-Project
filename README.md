@@ -16,18 +16,27 @@
 
 ## Quick Start
 
-### 1. Run the Application
+### 1. Clone & Enter the Project Directory
+```bash
+git clone https://github.com/Divyanshgupta2580/Mini-Project.git
+cd Mini-Project
+```
+
+### 2. Start the Local Application
 ```bash
 python3 run.py
 ```
-Open `http://127.0.0.1:8000` in your browser (use `--port 8765` if port 8000 is occupied).
+Open `http://127.0.0.1:8000` in your browser. If port `8000` is already in use, specify a custom port:
+```bash
+python3 run.py --port 8765
+```
 
-### 2. Run Automated Tests
+### 3. Run Automated Tests
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-### 3. Run Benchmarks
+### 4. Run Benchmarks
 ```bash
 python3 benchmarks/run_benchmarks.py
 ```
