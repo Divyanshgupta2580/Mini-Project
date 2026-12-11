@@ -55,22 +55,22 @@ Full binary layout and validation rules are documented in [FILE_FORMAT.md](FILE_
 
 ## 8. Testing Methodology & Actual Results
 Executed `python3 -m unittest discover -s tests -v`:
-- **40 / 40 tests passed** in `0.642s` (0 failures, 0 skipped).
-- Covers empty files, single-byte files, Hindi/UTF-8 text, all 256 byte values, BMP binary image, non-byte-aligned bitstreams, independent subprocess decompression, corrupted headers, SHA-256 mismatch, oversized files, malicious filenames, and HTTP API endpoints. See [TEST_REPORT.md](TEST_REPORT.md).
+- **46 / 46 automated tests passed** in `3.852s` (0 failures, 0 skipped), plus **288 / 288** separate deterministic algorithm checks across 8 alphabet sizes and 9 input lengths.
+- Covers empty files, single-byte files, Hindi/UTF-8 text, all 256 byte values, BMP binary image, non-byte-aligned bitstreams, non-zero padding rejection, independent subprocess decompression, corrupted headers, SHA-256 mismatch, oversized files, 10 MiB boundary round-trip, malicious filenames, benchmark dataset validity, and HTTP API endpoints. See [TEST_REPORT.md](TEST_REPORT.md).
 
 ## 9. Actual Benchmark Results
 Executed `python3 benchmarks/run_benchmarks.py` (3 repetitions per dataset on Python 3.14.6 Darwin arm64). Full CSV saved at [BENCHMARK_RESULTS.csv](BENCHMARK_RESULTS.csv):
 
 | Dataset | Original (B) | Compressed (B) | Savings (%) | Comp (ms) | Decomp (ms) | Entropy (b/B) | Verified |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `repetitive_1kb.txt` | 1,024 | 405 | 60.45% | 0.185 | 0.354 | 2.1813 | True |
-| `repetitive_1mb.txt` | 1,048,576 | 290,352 | 72.31% | 123.205 | 314.176 | 2.1820 | True |
-| `english_10kb.txt` | 10,240 | 5,947 | 41.92% | 1.689 | 5.367 | 4.3184 | True |
-| `english_1mb.txt` | 1,048,576 | 570,501 | 45.59% | 164.328 | 543.923 | 4.3186 | True |
-| `telemetry_100kb.csv` | 102,400 | 53,197 | 48.05% | 17.338 | 65.167 | 4.0780 | True |
-| `records_100kb.json` | 102,400 | 59,310 | 42.08% | 16.491 | 56.980 | 4.5694 | True |
-| `uniform_10kb.bin` | 10,240 | 12,618 | -23.22% | 2.163 | 9.227 | 8.0000 | True |
-| `random_1mb.bin` | 1,048,576 | 1,050,952 | -0.23% | 168.644 | 918.009 | 7.9998 | True |
+| `repetitive_1kb.txt` | 1,024 | 405 | 60.45% | 0.201 | 0.343 | 2.1813 | True |
+| `repetitive_1mb.txt` | 1,048,576 | 290,352 | 72.31% | 124.414 | 342.098 | 2.1820 | True |
+| `english_10kb.txt` | 10,240 | 5,947 | 41.92% | 1.711 | 5.445 | 4.3184 | True |
+| `english_1mb.txt` | 1,048,576 | 570,501 | 45.59% | 225.265 | 573.571 | 4.3186 | True |
+| `telemetry_100kb.csv` | 102,417 | 53,207 | 48.05% | 17.783 | 52.727 | 4.0781 | True |
+| `records_100kb.json` | 102,400 | 59,310 | 42.08% | 16.716 | 59.122 | 4.5694 | True |
+| `uniform_10kb.bin` | 10,240 | 12,618 | -23.22% | 2.267 | 9.519 | 8.0000 | True |
+| `random_1mb.bin` | 1,048,576 | 1,050,952 | -0.23% | 168.664 | 1013.672 | 7.9998 | True |
 
 **Analysis:** Repetitive and structured text/CSV/JSON files achieve 39%–72% space savings because their byte distributions are skewed ($H(X) \approx 2.1\text{--}4.6$ bits/byte). Uniform and pseudorandom data ($H(X) \approx 8.0$ bits/byte) cannot be compressed below 8 bits/byte by any lossless symbol code and expand slightly due to the `.clab` header (up to 2,362 bytes when all 256 symbols appear).
 
@@ -84,5 +84,5 @@ Executed `python3 benchmarks/run_benchmarks.py` (3 repetitions per dataset on Py
 3. Python 3 Standard Library Documentation (`heapq`, `struct`, `hashlib`, `http.server`, `unittest`).
 
 ## 12. Screenshot Index
-See [SCREENSHOT_INDEX.md](SCREENSHOT_INDEX.md) for captions and chapter mappings of all 9 captured screenshots in `docs/screenshots/`:
-- `01_overview_desktop.png` through `09_visualizer_merge_step.png`.
+See [SCREENSHOT_INDEX.md](SCREENSHOT_INDEX.md) for captions, dimensions, SHA-256 hashes, and chapter mappings of all 10 captured screenshots in `docs/screenshots/`:
+- `01_overview_desktop.png` through `10_mobile_drawer.png`.

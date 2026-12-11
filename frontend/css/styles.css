@@ -296,6 +296,8 @@ select:focus-visible {
   display: none;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .page.active {
@@ -309,6 +311,8 @@ select:focus-visible {
   border-radius: var(--radius);
   padding: 20px;
   box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .card-header {

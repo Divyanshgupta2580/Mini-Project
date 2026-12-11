@@ -6,6 +6,7 @@ from core.container import (
     MAGIC,
     FORMAT_VERSION,
     DEFAULT_MAX_DECOMPRESSED_SIZE,
+    MAX_HEADER_BYTES,
     sanitize_filename,
 )
 from core.errors import (
@@ -27,5 +28,6 @@ __all__ = [
     "MAGIC",
     "FORMAT_VERSION",
     "DEFAULT_MAX_DECOMPRESSED_SIZE",
+    "MAX_HEADER_BYTES",
     "sanitize_filename",
 ]

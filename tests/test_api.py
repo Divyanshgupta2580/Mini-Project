@@ -51,6 +51,7 @@ class TestCompressLabAPI(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(data["status"], "ok")
         self.assertEqual(data["max_upload_bytes"], 1024)
+        self.assertGreater(data["max_container_bytes"], 1024)
 
         ds_status, ds_data = self._get("/api/datasets")
         self.assertEqual(ds_status, 200)
@@ -112,6 +113,107 @@ class TestCompressLabAPI(unittest.TestCase):
         )
         self.assertEqual(status, 400)
         self.assertEqual(data["code"], "invalid_container")
+
+    def test_4096_uniform_container_decompresses_within_container_limit(self) -> None:
+        # Reproduce CLAB-01: 4096 uniform bytes -> >4096 byte container -> must decompress
+        srv = create_server(host="127.0.0.1", port=0, max_upload_bytes=4096)
+        port = srv.server_address[1]
+        base_url = f"http://127.0.0.1:{port}"
+        thread = threading.Thread(target=srv.serve_forever, daemon=True)
+        thread.start()
+        try:
+            raw = (bytes(range(256)) * 16)[:4096]
+            c_req = Request(
+                f"{base_url}/api/compress",
+                data=json.dumps(
+                    {"filename": "uniform_4096.bin", "data_base64": base64.b64encode(raw).decode("ascii")}
+                ).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urlopen(c_req) as resp:
+                self.assertEqual(resp.status, 200)
+                c_data = json.loads(resp.read().decode("utf-8"))
+            self.assertGreater(c_data["compressed_size"], 4096)
+
+            d_req = Request(
+                f"{base_url}/api/decompress",
+                data=json.dumps(
+                    {"filename": c_data["output_filename"], "data_base64": c_data["container_base64"]}
+                ).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urlopen(d_req) as resp:
+                self.assertEqual(resp.status, 200)
+                d_data = json.loads(resp.read().decode("utf-8"))
+            self.assertTrue(d_data["verified"])
+            self.assertEqual(base64.b64decode(d_data["restored_base64"]), raw)
+
+            # Original upload of 4097 bytes must still be rejected with 413
+            over_req = Request(
+                f"{base_url}/api/compress",
+                data=json.dumps(
+                    {"filename": "over.bin", "data_base64": base64.b64encode(b"A" * 4097).decode("ascii")}
+                ).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with self.assertRaises(HTTPError) as ctx:
+                urlopen(over_req)
+            try:
+                self.assertEqual(ctx.exception.code, 413)
+            finally:
+                ctx.exception.close()
+        finally:
+            srv.shutdown()
+            srv.server_close()
+            thread.join(timeout=2)
+
+    def test_default_10mib_boundary_roundtrip(self) -> None:
+        srv = create_server(host="127.0.0.1", port=0)
+        port = srv.server_address[1]
+        base_url = f"http://127.0.0.1:{port}"
+        thread = threading.Thread(target=srv.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with urlopen(f"{base_url}/api/health") as resp:
+                health = json.loads(resp.read().decode("utf-8"))
+            max_up = health["max_upload_bytes"]
+            self.assertEqual(max_up, 10 * 1024 * 1024)
+            self.assertGreater(health["max_container_bytes"], max_up)
+
+            # Exact 10 MiB repetitive payload compresses & decompresses cleanly via API
+            raw = b"A" * max_up
+            c_req = Request(
+                f"{base_url}/api/compress",
+                data=json.dumps(
+                    {"filename": "ten_mib.bin", "data_base64": base64.b64encode(raw).decode("ascii")}
+                ).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urlopen(c_req) as resp:
+                self.assertEqual(resp.status, 200)
+                c_data = json.loads(resp.read().decode("utf-8"))
+
+            d_req = Request(
+                f"{base_url}/api/decompress",
+                data=json.dumps(
+                    {"filename": c_data["output_filename"], "data_base64": c_data["container_base64"]}
+                ).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urlopen(d_req) as resp:
+                self.assertEqual(resp.status, 200)
+                d_data = json.loads(resp.read().decode("utf-8"))
+            self.assertTrue(d_data["verified"])
+            self.assertEqual(d_data["original_size"], max_up)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+            thread.join(timeout=2)
 
 
 if __name__ == "__main__":

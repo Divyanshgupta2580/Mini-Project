@@ -48,6 +48,17 @@ class TestBitstream(unittest.TestCase):
         with self.assertRaises(ValueError):
             decode_bytes(bytes([0b01000000]), 4, root, 4)
 
+    def test_decode_rejects_nonzero_unused_padding_bits(self) -> None:
+        data = b"ABRACADABRA"
+        freq = {b: data.count(b) for b in set(data)}
+        root, codes, _ = build_huffman_tree(freq)
+        payload, bit_len = encode_bytes(data, codes)
+        self.assertNotEqual(bit_len % 8, 0)
+        corrupted = bytearray(payload)
+        corrupted[-1] |= 0x01  # Flip LSB unused padding bit
+        with self.assertRaises(ValueError):
+            decode_bytes(bytes(corrupted), bit_len, root, len(data))
+
 
 if __name__ == "__main__":
     unittest.main()

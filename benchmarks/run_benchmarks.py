@@ -46,7 +46,7 @@ def _make_csv(size: int) -> bytes:
         rows.append(row)
         total += len(row)
         i += 1
-    return (header + b"".join(rows))[:size]
+    return header + b"".join(rows)
 
 
 def _make_json(size: int) -> bytes:
@@ -57,7 +57,7 @@ def _make_json(size: int) -> bytes:
         rows.append(item)
         joined = ("[" + ",".join(rows) + "]").encode("utf-8")
         if len(joined) >= size:
-            return joined[:size]
+            return joined
         i += 1
 
 

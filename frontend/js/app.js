@@ -21,8 +21,10 @@
   let sessionStats = { ops: 0, inputBytes: 0, outputBytes: 0, verified: 0 };
   let selectedCompressFile = null;
   let lastCompressResponse = null;
+  let compressRequestSeq = 0;
   let selectedDecompressFile = null;
   let lastDecompressResponse = null;
+  let decompressRequestSeq = 0;
 
   document.addEventListener("DOMContentLoaded", () => {
     setupNavigation();
@@ -124,9 +126,34 @@
     });
   }
 
+  function clearCompressResults() {
+    lastCompressResponse = null;
+    document.getElementById("compress-result-card").classList.add("hidden");
+    document.getElementById("compress-growth-notice").classList.add("hidden");
+    document.getElementById("compress-inspect-btn").classList.add("hidden");
+    document.getElementById("compress-metrics-grid").innerHTML = "";
+    document.getElementById("compress-sha256").textContent = "-";
+    document.getElementById("compress-transport-note").textContent = "";
+    const loadLastBtn = document.getElementById("viz-load-last-btn");
+    loadLastBtn.classList.add("hidden");
+    loadLastBtn.onclick = null;
+  }
+
+  function clearDecompressResults() {
+    lastDecompressResponse = null;
+    document.getElementById("decompress-result-card").classList.add("hidden");
+    document.getElementById("decompress-metrics-grid").innerHTML = "";
+    document.getElementById("decompress-sha256").textContent = "-";
+  }
+
   function setupCompressPage() {
     setupDropzone("compress-dropzone", "compress-file-input", (file) => {
+      compressRequestSeq += 1;
       selectedCompressFile = file;
+      clearCompressResults();
+      const btn = document.getElementById("compress-submit-btn");
+      btn.disabled = false;
+      btn.textContent = "Compress to .clab";
       document.getElementById("compress-preview-name").textContent = file.name;
       document.getElementById("compress-preview-meta").textContent =
         `${API.formatBytes(file.size)} (${file.size.toLocaleString()} bytes)`;
@@ -150,21 +177,26 @@
 
   async function runCompression() {
     if (!selectedCompressFile) return;
+    const fileAtStart = selectedCompressFile;
+    const requestId = ++compressRequestSeq;
     const btn = document.getElementById("compress-submit-btn");
     const errEl = document.getElementById("compress-error");
     const card = document.getElementById("compress-result-card");
     errEl.classList.add("hidden");
+    clearCompressResults();
     btn.disabled = true;
     btn.textContent = "Compressing...";
 
     try {
-      const { base64 } = await API.readFileAsBase64(selectedCompressFile);
+      const { base64 } = await API.readFileAsBase64(fileAtStart);
+      if (requestId !== compressRequestSeq || selectedCompressFile !== fileAtStart) return;
       const includeTrace = document.getElementById("compress-trace-toggle").checked;
       const res = await API.compress({
-        filename: selectedCompressFile.name,
+        filename: fileAtStart.name,
         data_base64: base64,
         include_trace: includeTrace,
       });
+      if (requestId !== compressRequestSeq || selectedCompressFile !== fileAtStart) return;
       lastCompressResponse = res;
       renderCompressionResult(res);
       card.classList.remove("hidden");
@@ -179,11 +211,15 @@
         detail: `${API.formatBytes(res.original_size)} -> ${API.formatBytes(res.compressed_size)} (${res.space_saved_pct.toFixed(1)}%)`,
       });
     } catch (err) {
+      if (requestId !== compressRequestSeq || selectedCompressFile !== fileAtStart) return;
+      clearCompressResults();
       errEl.textContent = err.message;
       errEl.classList.remove("hidden");
     } finally {
-      btn.disabled = false;
-      btn.textContent = "Compress to .clab";
+      if (requestId === compressRequestSeq) {
+        btn.disabled = false;
+        btn.textContent = "Compress to .clab";
+      }
     }
   }
 
@@ -232,13 +268,17 @@
 
   function setupDecompressPage() {
     setupDropzone("decompress-dropzone", "decompress-file-input", (file) => {
+      decompressRequestSeq += 1;
       selectedDecompressFile = file;
+      clearDecompressResults();
+      const btn = document.getElementById("decompress-submit-btn");
+      btn.disabled = false;
+      btn.textContent = "Validate & Decompress";
       document.getElementById("decompress-preview-name").textContent = file.name;
       document.getElementById("decompress-preview-meta").textContent =
         `${API.formatBytes(file.size)} (${file.size.toLocaleString()} bytes)`;
       document.getElementById("decompress-file-preview").classList.remove("hidden");
       document.getElementById("decompress-error").classList.add("hidden");
-      document.getElementById("decompress-result-card").classList.add("hidden");
     });
 
     document.getElementById("decompress-submit-btn").addEventListener("click", runDecompression);
@@ -251,20 +291,24 @@
 
   async function runDecompression() {
     if (!selectedDecompressFile) return;
+    const fileAtStart = selectedDecompressFile;
+    const requestId = ++decompressRequestSeq;
     const btn = document.getElementById("decompress-submit-btn");
     const errEl = document.getElementById("decompress-error");
     const card = document.getElementById("decompress-result-card");
     errEl.classList.add("hidden");
-    card.classList.add("hidden");
+    clearDecompressResults();
     btn.disabled = true;
     btn.textContent = "Validating & Decompressing...";
 
     try {
-      const { base64 } = await API.readFileAsBase64(selectedDecompressFile);
+      const { base64 } = await API.readFileAsBase64(fileAtStart);
+      if (requestId !== decompressRequestSeq || selectedDecompressFile !== fileAtStart) return;
       const res = await API.decompress({
-        filename: selectedDecompressFile.name,
+        filename: fileAtStart.name,
         data_base64: base64,
       });
+      if (requestId !== decompressRequestSeq || selectedDecompressFile !== fileAtStart) return;
       if (!res.verified) {
         throw new Error("Integrity verification failed.");
       }
@@ -281,12 +325,15 @@
         detail: `Restored ${API.formatBytes(res.original_size)} (SHA-256 verified)`,
       });
     } catch (err) {
-      lastDecompressResponse = null;
+      if (requestId !== decompressRequestSeq || selectedDecompressFile !== fileAtStart) return;
+      clearDecompressResults();
       errEl.textContent = err.message;
       errEl.classList.remove("hidden");
     } finally {
-      btn.disabled = false;
-      btn.textContent = "Validate & Decompress";
+      if (requestId === decompressRequestSeq) {
+        btn.disabled = false;
+        btn.textContent = "Validate & Decompress";
+      }
     }
   }
 

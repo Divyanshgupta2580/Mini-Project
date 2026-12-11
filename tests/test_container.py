@@ -80,6 +80,22 @@ class TestClabContainer(unittest.TestCase):
         decomp = decompress_bytes(comp.container_bytes)
         self.assertEqual(decomp.restored_filename, "evil.txt")
 
+    def test_rejects_nonzero_padding_bits_in_single_symbol_container(self) -> None:
+        # Reproduce CLAB-02: b"AAA" has 3 encoded bits and 5 unused LSB padding bits
+        comp = compress_bytes(b"AAA", filename="aaa.txt")
+        corrupted = bytearray(comp.container_bytes)
+        corrupted[-1] |= 0x01
+        with self.assertRaises(ContainerFormatError):
+            decompress_bytes(bytes(corrupted))
+
+    def test_rejects_nonzero_padding_bits_in_multi_symbol_container(self) -> None:
+        comp = compress_bytes(b"ABRACADABRA", filename="abra.txt")
+        self.assertNotEqual(comp.encoded_bit_length % 8, 0)
+        corrupted = bytearray(comp.container_bytes)
+        corrupted[-1] ^= 0x01
+        with self.assertRaises(ContainerFormatError):
+            decompress_bytes(bytes(corrupted))
+
 
 if __name__ == "__main__":
     unittest.main()

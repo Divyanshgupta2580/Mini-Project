@@ -1,24 +1,36 @@
-test_analyze_endpoint (test_api.TestCompressLabAPI.test_analyze_endpoint) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/analyze HTTP/1.1" 200 -
+test_4096_uniform_container_decompresses_within_container_limit (test_api.TestCompressLabAPI.test_4096_uniform_container_decompresses_within_container_limit) ... 127.0.0.1 - - [11/Dec/2026 18:47:58] "POST /api/compress HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 18:47:58] "POST /api/decompress HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 18:47:58] "POST /api/compress HTTP/1.1" 413 -
 ok
-test_compress_and_decompress_roundtrip_via_api (test_api.TestCompressLabAPI.test_compress_and_decompress_roundtrip_via_api) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/compress HTTP/1.1" 200 -
-127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/decompress HTTP/1.1" 200 -
+test_analyze_endpoint (test_api.TestCompressLabAPI.test_analyze_endpoint) ... 127.0.0.1 - - [11/Dec/2026 18:47:58] "POST /api/analyze HTTP/1.1" 200 -
 ok
-test_health_and_datasets (test_api.TestCompressLabAPI.test_health_and_datasets) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "GET /api/health HTTP/1.1" 200 -
-127.0.0.1 - - [11/Dec/2026 18:39:22] "GET /api/datasets HTTP/1.1" 200 -
+test_compress_and_decompress_roundtrip_via_api (test_api.TestCompressLabAPI.test_compress_and_decompress_roundtrip_via_api) ... 127.0.0.1 - - [11/Dec/2026 18:47:58] "POST /api/compress HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 18:47:58] "POST /api/decompress HTTP/1.1" 200 -
 ok
-test_playground_endpoint (test_api.TestCompressLabAPI.test_playground_endpoint) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/playground HTTP/1.1" 200 -
+test_default_10mib_boundary_roundtrip (test_api.TestCompressLabAPI.test_default_10mib_boundary_roundtrip) ... 127.0.0.1 - - [11/Dec/2026 18:47:58] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 18:47:59] "POST /api/compress HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 18:48:00] "POST /api/decompress HTTP/1.1" 200 -
 ok
-test_rejects_corrupted_clab_via_api (test_api.TestCompressLabAPI.test_rejects_corrupted_clab_via_api) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/decompress HTTP/1.1" 400 -
+test_health_and_datasets (test_api.TestCompressLabAPI.test_health_and_datasets) ... 127.0.0.1 - - [11/Dec/2026 18:48:01] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 18:48:01] "GET /api/datasets HTTP/1.1" 200 -
 ok
-test_rejects_oversized_upload (test_api.TestCompressLabAPI.test_rejects_oversized_upload) ... 127.0.0.1 - - [11/Dec/2026 18:39:22] "POST /api/compress HTTP/1.1" 413 -
+test_playground_endpoint (test_api.TestCompressLabAPI.test_playground_endpoint) ... 127.0.0.1 - - [11/Dec/2026 18:48:01] "POST /api/playground HTTP/1.1" 200 -
 ok
+test_rejects_corrupted_clab_via_api (test_api.TestCompressLabAPI.test_rejects_corrupted_clab_via_api) ... 127.0.0.1 - - [11/Dec/2026 18:48:01] "POST /api/decompress HTTP/1.1" 400 -
+ok
+test_rejects_oversized_upload (test_api.TestCompressLabAPI.test_rejects_oversized_upload) ... 127.0.0.1 - - [11/Dec/2026 18:48:01] "POST /api/compress HTTP/1.1" 413 -
+ok
+test_generated_json_and_csv_datasets_are_syntactically_valid (test_benchmarks.TestBenchmarkDatasets.test_generated_json_and_csv_datasets_are_syntactically_valid) ... ok
 test_bit_reader_rejects_insufficient_bytes (test_bitstream.TestBitstream.test_bit_reader_rejects_insufficient_bytes) ... ok
 test_bit_writer_and_reader_non_byte_aligned (test_bitstream.TestBitstream.test_bit_writer_and_reader_non_byte_aligned) ... ok
 test_decode_rejects_corrupted_mid_codeword_truncation (test_bitstream.TestBitstream.test_decode_rejects_corrupted_mid_codeword_truncation) ... ok
+test_decode_rejects_nonzero_unused_padding_bits (test_bitstream.TestBitstream.test_decode_rejects_nonzero_unused_padding_bits) ... ok
 test_decode_single_symbol_rejects_nonzero_bit (test_bitstream.TestBitstream.test_decode_single_symbol_rejects_nonzero_bit) ... ok
 test_encode_decode_non_byte_aligned_payload (test_bitstream.TestBitstream.test_encode_decode_non_byte_aligned_payload) ... ok
 test_rejects_invalid_frequency_sum (test_container.TestClabContainer.test_rejects_invalid_frequency_sum) ... ok
 test_rejects_invalid_magic_identifier (test_container.TestClabContainer.test_rejects_invalid_magic_identifier) ... ok
+test_rejects_nonzero_padding_bits_in_multi_symbol_container (test_container.TestClabContainer.test_rejects_nonzero_padding_bits_in_multi_symbol_container) ... ok
+test_rejects_nonzero_padding_bits_in_single_symbol_container (test_container.TestClabContainer.test_rejects_nonzero_padding_bits_in_single_symbol_container) ... ok
 test_rejects_oversized_declared_output (test_container.TestClabContainer.test_rejects_oversized_declared_output) ... ok
 test_rejects_sha256_mismatch (test_container.TestClabContainer.test_rejects_sha256_mismatch) ... ok
 test_rejects_too_small_buffer (test_container.TestClabContainer.test_rejects_too_small_buffer) ... ok
@@ -48,6 +60,6 @@ test_repetitive_data_achieves_positive_savings (test_roundtrip.TestRoundTrip.tes
 test_single_byte_file (test_roundtrip.TestRoundTrip.test_single_byte_file) ... ok
 
 ----------------------------------------------------------------------
-Ran 40 tests in 0.642s
+Ran 46 tests in 3.852s
 
 OK

@@ -15,6 +15,7 @@ from urllib.parse import urlparse
 from core import (
     DEFAULT_MAX_DECOMPRESSED_SIZE,
     FORMAT_VERSION,
+    MAX_HEADER_BYTES,
     CompressLabError,
     ContainerFormatError,
     IntegrityError,
@@ -29,9 +30,8 @@ DATASETS_DIR = BASE_DIR / "benchmarks" / "datasets"
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8000
-DEFAULT_MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MiB raw upload limit
-# Base64 expands 3 bytes -> 4 chars (~1.334x), plus JSON wrapper overhead
-MAX_JSON_BODY_BYTES = int(DEFAULT_MAX_UPLOAD_BYTES * 1.4) + 65536
+DEFAULT_MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MiB raw original-file upload limit
+DEFAULT_MAX_CONTAINER_BYTES = DEFAULT_MAX_UPLOAD_BYTES + MAX_HEADER_BYTES
 
 
 def _b64_decode_strict(encoded: str) -> bytes:
@@ -104,6 +104,7 @@ class CompressLabHandler(BaseHTTPRequestHandler):
 
     server_version = "CompressLabHTTP/1.0"
     max_upload_bytes: int = DEFAULT_MAX_UPLOAD_BYTES
+    max_container_bytes: int = DEFAULT_MAX_CONTAINER_BYTES
     max_decompressed_bytes: int = DEFAULT_MAX_DECOMPRESSED_SIZE
 
     def log_message(self, format: str, *args: Any) -> None:
@@ -135,7 +136,7 @@ class CompressLabHandler(BaseHTTPRequestHandler):
         if content_length < 0:
             raise ValueError("Negative Content-Length")
 
-        max_json = int(self.max_upload_bytes * 1.4) + 65536
+        max_json = int(self.max_container_bytes * 1.4) + 65536
         if content_length > max_json:
             raise SizeLimitError(
                 f"Request body ({content_length} bytes) exceeds maximum allowed limit."
@@ -166,6 +167,7 @@ class CompressLabHandler(BaseHTTPRequestHandler):
                     "service": "CompressLab",
                     "format_version": FORMAT_VERSION,
                     "max_upload_bytes": self.max_upload_bytes,
+                    "max_container_bytes": self.max_container_bytes,
                     "max_decompressed_bytes": self.max_decompressed_bytes,
                 },
             )
@@ -223,15 +225,18 @@ class CompressLabHandler(BaseHTTPRequestHandler):
                 "internal_error",
             )
 
-    def _extract_uploaded_bytes(self, body: dict[str, Any]) -> tuple[bytes, str]:
+    def _extract_uploaded_bytes(
+        self, body: dict[str, Any], max_bytes: int | None = None
+    ) -> tuple[bytes, str]:
         filename = str(body.get("filename") or "input.bin")
         data_b64 = body.get("data_base64")
         if data_b64 is None:
             raise ValueError("Missing required field: data_base64")
         raw_bytes = _b64_decode_strict(data_b64)
-        if len(raw_bytes) > self.max_upload_bytes:
+        limit = self.max_upload_bytes if max_bytes is None else max_bytes
+        if len(raw_bytes) > limit:
             raise SizeLimitError(
-                f"Uploaded file size ({len(raw_bytes)} bytes) exceeds {self.max_upload_bytes} byte limit."
+                f"Uploaded file size ({len(raw_bytes)} bytes) exceeds {limit} byte limit."
             )
         return raw_bytes, filename
 
@@ -266,7 +271,9 @@ class CompressLabHandler(BaseHTTPRequestHandler):
         self._send_json(HTTPStatus.OK, payload)
 
     def _handle_decompress(self, body: dict[str, Any]) -> None:
-        container_bytes, _ = self._extract_uploaded_bytes(body)
+        container_bytes, _ = self._extract_uploaded_bytes(
+            body, max_bytes=self.max_container_bytes
+        )
         res = decompress_bytes(
             container_bytes, max_output_size=self.max_decompressed_bytes
         )
@@ -428,12 +435,20 @@ def create_server(
     port: int = DEFAULT_PORT,
     max_upload_bytes: int = DEFAULT_MAX_UPLOAD_BYTES,
     max_decompressed_bytes: int = DEFAULT_MAX_DECOMPRESSED_SIZE,
+    max_container_bytes: int | None = None,
 ) -> ThreadingHTTPServer:
     """Create and configure a ThreadingHTTPServer instance."""
+
+    resolved_container_limit = (
+        max_upload_bytes + MAX_HEADER_BYTES
+        if max_container_bytes is None
+        else max_container_bytes
+    )
 
     class ConfiguredHandler(CompressLabHandler):
         pass
 
     ConfiguredHandler.max_upload_bytes = max_upload_bytes
+    ConfiguredHandler.max_container_bytes = resolved_container_limit
     ConfiguredHandler.max_decompressed_bytes = max_decompressed_bytes
     return ThreadingHTTPServer((host, port), ConfiguredHandler)

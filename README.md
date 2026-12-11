@@ -42,10 +42,10 @@ python3 benchmarks/run_benchmarks.py
 
 | Dataset | Original | `.clab` Size | Savings | Compress (ms) | Decompress (ms) | Verified |
 |---|---:|---:|---:|---:|---:|---|
-| `repetitive_1mb.txt` | 1,048,576 B | 290,352 B | 72.31% | 124.04 | 318.61 | Yes |
-| `english_1mb.txt` | 1,048,576 B | 570,501 B | 45.59% | 162.24 | 581.97 | Yes |
-| `telemetry_100kb.csv` | 102,400 B | 53,197 B | 48.05% | 17.56 | 52.54 | Yes |
-| `random_1mb.bin` | 1,048,576 B | 1,050,952 B | -0.23% | 167.87 | 917.35 | Yes |
+| `repetitive_1mb.txt` | 1,048,576 B | 290,352 B | 72.31% | 124.41 | 342.10 | Yes |
+| `english_1mb.txt` | 1,048,576 B | 570,501 B | 45.59% | 225.27 | 573.57 | Yes |
+| `telemetry_100kb.csv` | 102,417 B | 53,207 B | 48.05% | 17.78 | 52.73 | Yes |
+| `random_1mb.bin` | 1,048,576 B | 1,050,952 B | -0.23% | 168.66 | 1013.67 | Yes |
 
 ## Screenshots
 - [Overview](docs/screenshots/01_overview_desktop.png)

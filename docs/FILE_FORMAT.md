@@ -33,4 +33,7 @@ The `.clab` format is a self-contained, versioned binary container designed for 
 6. No duplicate symbols in `freq_table`; every symbol frequency must be `>= 1`; `sum(frequencies) == orig_size`.
 7. If `orig_size == 0`, `bit_length` must be `0`. If `orig_size > 0`, `bit_length >= orig_size`.
 8. Remaining payload bytes must equal `ceil(bit_length / 8)` exactly (rejects both truncated payloads and trailing garbage).
-9. Post-decoding, reconstructed byte length, byte frequency table, and SHA-256 digest must match the header.
+9. If `bit_length % 8 != 0`, all unused least-significant padding bits in the final payload byte (`payload[-1] & ((1 << (8 - (bit_length % 8))) - 1)`) MUST be `0`; non-zero padding bits are rejected.
+10. Post-decoding, reconstructed byte length, byte frequency table, and SHA-256 digest must match the header.
+
+> **Security & Integrity Scope:** Container structure, length bounds, and padding bits are independently validated by `core/container.py` and `core/bitstream.py`. The stored SHA-256 digest verifies the integrity of the reconstructed file's contents against accidental corruption; it does not provide cryptographic authentication (HMAC) or encryption.

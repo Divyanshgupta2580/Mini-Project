@@ -118,6 +118,14 @@ def decode_bytes(
             f"Payload byte length mismatch: expected {expected_bytes}, got {len(payload)}"
         )
 
+    rem_bits = total_bits % 8
+    if rem_bits != 0 and expected_bytes > 0:
+        unused_mask = (1 << (8 - rem_bits)) - 1
+        if (payload[-1] & unused_mask) != 0:
+            raise ValueError(
+                "Corrupted payload: non-zero unused padding bits in final byte"
+            )
+
     # Special case: single unique symbol in the file (code "0")
     if root.is_leaf:
         if total_bits != expected_size:

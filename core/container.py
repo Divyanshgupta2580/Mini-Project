@@ -23,6 +23,15 @@ _FREQ_ENTRY_STRUCT = struct.Struct(">BQ")
 # Footer of header before payload: bit_len(Q) + sha256(32s) = 40 bytes
 _TRAILER_STRUCT = struct.Struct(">Q32s")
 
+# Maximum possible .clab v1 header size: fixed 58 + 255 filename + 256 * 9 frequency table
+MAX_HEADER_BYTES = (
+    _PREFIX_STRUCT.size
+    + MAX_FILENAME_BYTES
+    + _META_STRUCT.size
+    + (256 * _FREQ_ENTRY_STRUCT.size)
+    + _TRAILER_STRUCT.size
+)
+
 
 @dataclass(frozen=True)
 class ClabHeader:
@@ -207,6 +216,14 @@ def parse_container(
         raise ContainerFormatError(
             f"Unexpected trailing bytes in payload: expected {expected_payload_bytes} bytes, got {len(actual_payload)}."
         )
+
+    rem_bits = bit_length % 8
+    if rem_bits != 0 and expected_payload_bytes > 0:
+        unused_mask = (1 << (8 - rem_bits)) - 1
+        if (actual_payload[-1] & unused_mask) != 0:
+            raise ContainerFormatError(
+                "Invalid .clab payload: non-zero unused padding bits in final byte."
+            )
 
     header = ClabHeader(
         version=version,
